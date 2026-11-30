@@ -42,10 +42,30 @@ def clean_text(value):
     return str(value).strip()
 
 
+# def number(value):
+#     if pd.isna(value):
+#         return 0.0
+#     return round(float(value), 2)
+
 def number(value):
     if pd.isna(value):
-        return 0.0
-    return round(float(value), 2)
+        return 0
+
+    try:
+        value = (
+            str(value)
+            .replace('\xa0', '')
+            .replace(',', '')
+            .strip()
+        )
+
+        if value == '':
+            return 0
+
+        return round(float(value), 2)
+
+    except (ValueError, TypeError):
+        return 0
 
 
 def parse_sap_number(value):
