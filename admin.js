@@ -41,43 +41,68 @@ async function loadUsers(){
 const {data}=await window.sb
 .from('users')
 .select('*')
-.order('email');
+// .order('email');
+data.sort((a,b)=>{
+
+    if(a.status==='pending' && b.status!=='pending') return -1;
+
+    if(a.status!=='pending' && b.status==='pending') return 1;
+
+    return a.email.localeCompare(b.email);
+
+});
 
 const tbody=
 document.getElementById('user-list');
 
 tbody.innerHTML='';
 
-data.forEach(user=>{
+const pendingCount =
+data.filter(
+    x=>x.status==='pending'
+).length;
+
+document.getElementById(
+    'pending-count'
+).innerText =
+`Pending: ${pendingCount}`;
+
+data.forEach(row=>{
 
 const tr=document.createElement('tr');
 
+const self =
+row.id === profile.id;
+
 tr.innerHTML=`
-<td>${user.full_name||''}</td>
-<td>${user.email}</td>
-<td>${user.department||''}</td>
-<td>${user.status}</td>
-<td>${user.role}</td>
+<td>${row.full_name||''}</td>
+<td>${row.email}</td>
+<td>${row.department||''}</td>
+<td>
+<span class="status ${row.status}">
+${row.status}
+</span>
+</td>
+<td>${row.role}</td>
 
 <td>
 
-<button
-class="approve"
-onclick="approveUser('${user.id}')">
+${self ? '' : `
+<button class="approve"
+onclick="approveUser('${row.id}')">
 Approve
 </button>
 
-<button
-class="reject"
-onclick="rejectUser('${user.id}')">
+<button class="reject"
+onclick="rejectUser('${row.id}')">
 Reject
 </button>
 
-<button
-class="disable"
-onclick="disableUser('${user.id}')">
+<button class="disable"
+onclick="disableUser('${row.id}')">
 Disable
 </button>
+`}
 
 </td>
 `;
