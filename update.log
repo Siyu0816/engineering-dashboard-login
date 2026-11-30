@@ -58,3 +58,32 @@ CAPEX projects: 130
 Detailed actual total: 58,547,691.49 CNY
 Excluded rows without a posting period: 32 (54,377,521.55 CNY)
 Budget total: 119,265,168.72 CNY
+[main b34a637] Dashboard Data Update
+ 2 files changed, 16 insertions(+), 1 deletion(-)
+To https://github.com/Siyu0816/engineering-dashboard-login.git
+   24081c5..b34a637  main -> main
+======================================== 
+Mon 11/30/2026 11:20:23.26 
+Generated dashboard-data.js
+Actual aggregates: 4,181
+Budget aggregates: 191
+Contracts: 23
+Work orders: 29,248
+Equipment: 93
+Work order status records: 36
+Breakdown records: 107
+Energy months: 87
+CAPEX projects: 130
+Detailed actual total: 59,524,781.65 CNY
+Excluded rows without a posting period: 32 (54,377,521.55 CNY)
+Budget total: 119,265,168.72 CNY
+[main f1f13ff] Dashboard Data Update
+ 3 files changed, 42 insertions(+), 3 deletions(-)
+To https://github.com/Siyu0816/engineering-dashboard-login.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/Siyu0816/engineering-dashboard-login.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
