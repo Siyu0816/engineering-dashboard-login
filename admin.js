@@ -42,7 +42,7 @@ loadUsers();
 
 async function loadUsers(){
 
-const {data}=await window.sb
+const {data, error}=await window.sb
 .from('users')
 .select('*')
 if(error){
