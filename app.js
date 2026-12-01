@@ -4167,6 +4167,37 @@
           "capexYear"
       );
     }
+    const logoutBtn =
+    document.getElementById(
+        "logout-btn"
+    );
+
+    if(logoutBtn){
+
+        logoutBtn.addEventListener(
+            "click",
+            async()=>{
+
+                if(
+                  !confirm(
+                    "确定退出登录？"
+                  )
+                ){
+                    return;
+                }
+
+                await window.sb
+                    .auth
+                    .signOut();
+
+                location.replace(
+                    "./auth.html?mode=login"
+                );
+
+            }
+        );
+
+    }
     // const capexYearSelect =
     //     document.getElementById("capex-year-filter");
 

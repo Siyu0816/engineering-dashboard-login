@@ -60,6 +60,42 @@
           throw new Error('等待审批');
         }
 
+        if(profile.role === 'admin'){
+
+            const adminLink =
+                document.getElementById(
+                    'admin-link'
+                );
+
+            if(adminLink){
+
+                adminLink.style.display =
+                    'inline-flex';
+
+            }
+
+        }
+
+        const logoutBtn =
+            document.getElementById('logout-btn');
+
+        if(logoutBtn){
+
+            logoutBtn.addEventListener(
+                'click',
+                async()=>{
+
+                    await window.sb.auth.signOut();
+
+                    location.replace(
+                        './auth.html?mode=login'
+                    );
+
+                }
+            );
+
+        }
+
       const metadata = user.user_metadata || {};
       current = {
         user: {
