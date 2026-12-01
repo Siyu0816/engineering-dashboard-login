@@ -70,31 +70,91 @@
             if(adminLink){
 
                 adminLink.style.display =
-                    'inline-flex';
+                    // 'inline-flex';
+                    'block';
 
             }
 
         }
 
-        const logoutBtn =
-            document.getElementById('logout-btn');
+        const userName =
+        document.getElementById(
+            'user-name'
+        );
 
-        if(logoutBtn){
+        if(userName){
 
-            logoutBtn.addEventListener(
+            userName.textContent =
+                profile.full_name ||
+                user.email ||
+                'User';
+        }
+
+        const menuBtn =
+        document.getElementById(
+            'user-menu-btn'
+        );
+
+        const dropdown =
+        document.getElementById(
+            'user-dropdown'
+        );
+
+        if(menuBtn && dropdown){
+
+            menuBtn.addEventListener(
                 'click',
-                async()=>{
+                ()=>{
 
-                    await window.sb.auth.signOut();
-
-                    location.replace(
-                        './auth.html?mode=login'
+                    dropdown.classList.toggle(
+                        'show'
                     );
 
                 }
             );
 
         }
+
+        const logoutBtn =
+        document.getElementById(
+            'logout-btn'
+        );
+
+        if(logoutBtn){
+
+            logoutBtn.addEventListener(
+              'click',
+              async()=>{
+
+                await window.sb.auth.signOut();
+
+                location.replace(
+                  './auth.html?mode=login'
+                );
+
+              });
+
+        }
+
+        // const logoutBtn =
+        //     document.getElementById('logout-btn');
+
+        // if(logoutBtn){
+
+        //     logoutBtn.addEventListener(
+        //         'click',
+        //         async()=>{
+
+        //             await window.sb.auth.signOut();
+
+        //             location.replace(
+        //                 './auth.html?mode=login'
+        //             );
+
+        //         }
+        //     );
+
+        // }
 
       const metadata = user.user_metadata || {};
       current = {
