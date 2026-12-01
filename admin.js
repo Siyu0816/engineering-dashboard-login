@@ -1,3 +1,5 @@
+let currentProfile = null;
+
 (async ()=>{
 
 const {
@@ -17,6 +19,8 @@ const {data:profile}=await window.sb
 .select('*')
 .eq('id',user.id)
 .single();
+
+currentProfile = profile;
 
 if(!profile){
 
@@ -41,6 +45,12 @@ async function loadUsers(){
 const {data}=await window.sb
 .from('users')
 .select('*')
+if(error){
+
+    console.error(error);
+
+    return;
+}
 // .order('email');
 data.sort((a,b)=>{
 
@@ -72,7 +82,7 @@ data.forEach(row=>{
 const tr=document.createElement('tr');
 
 const self =
-row.id === profile.id;
+row.id === currentProfile.id;
 
 tr.innerHTML=`
 <td>${row.full_name||''}</td>
