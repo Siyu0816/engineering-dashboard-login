@@ -47,7 +47,53 @@
   function card(r,mode='normal'){return `<button type="button" class="portal-report-link ${view===r.id?'is-current':''}" data-route="${r.id}"><span class="portal-link-code">${r.code}</span><strong>${label(r.name)} <span aria-hidden="true">↗</span></strong>${mode==='compact'?'':`<small>${label(r.desc)}</small>`}</button>`;}
   function renderHeader(){
     const group=report(view)?.group;
-    headerMain.innerHTML=`<button type="button" class="portal-brand" data-route="home" aria-label="${L('返回首页','Home')}"><img src="./img/Logomark%20black%20CMYK.png" alt=""><span>Givaudan<small>ENGINEERING INTELLIGENCE</small></span></button><nav class="portal-primary" aria-label="${L('主导航','Main navigation')}"><button type="button" data-route="home" class="${view==='home'?'selected':''}">${L('首页','Home')}</button>${groups.map(g=>`<button type="button" data-category="${g.id}" class="${group===g.id?'selected':''}" aria-expanded="${menu===g.id}" aria-controls="portal-mega">${label(g.name)}<i aria-hidden="true">⌄</i></button>`).join('')}</nav><div class="portal-utilities"><button type="button" class="portal-search-open" data-search><span class="portal-search-icon" aria-hidden="true"></span><span>${L('搜索报表','Find a report')}</span><kbd>/</kbd></button><button type="button" class="portal-lang" data-language>${L('EN','中文')}</button><span class="portal-avatar" title="${L('本地工作空间','Local workspace')}">E<span></span></span></div>`;
+    headerMain.innerHTML=`<button type="button" class="portal-brand" data-route="home" aria-label="${L('返回首页','Home')}"><img src="./img/Logomark%20black%20CMYK.png" alt=""><span>Givaudan<small>ENGINEERING INTELLIGENCE</small></span></button><nav class="portal-primary" aria-label="${L('主导航','Main navigation')}"><button type="button" data-route="home" class="${view==='home'?'selected':''}">${L('首页','Home')}</button>${groups.map(g=>`<button type="button" data-category="${g.id}" class="${group===g.id?'selected':''}" aria-expanded="${menu===g.id}" aria-controls="portal-mega">${label(g.name)}<i aria-hidden="true">⌄</i></button>`).join('')}</nav>
+    <div class="portal-utilities">
+    <button type="button" class="portal-search-open" data-search>
+    <span class="portal-search-icon" aria-hidden="true"></span>
+    <span>${L('搜索报表','Find a report')}</span>
+    <kbd>/</kbd>
+    </button>
+    <button type="button" class="portal-lang" data-language>${L('EN','中文')}</button>
+    <div class="portal-user">
+
+    <button id="portal-user-btn">
+
+    <span id="portal-user-name">
+    User
+    </span>
+
+    ▼
+
+    </button>
+
+    <div id="portal-user-menu">
+
+    <a href="./account.html">
+
+    My Account
+
+    </a>
+
+    <a
+    id="portal-admin-link"
+    href="./account.html#admin"
+    style="display:none">
+
+    User Management
+
+    </a>
+
+    <button id="portal-logout">
+
+    Logout
+
+    </button>
+
+    </div>
+
+    </div>
+    <span class="portal-avatar" title="${L('本地工作空间','Local workspace')}">E<span></span></span></div>`;
     headerMain.querySelector('[data-search]').setAttribute('aria-label',L('搜索报表','Find a report'));
     rail.hidden=view==='home';
     if(group)rail.innerHTML=`<span class="portal-rail-label">${groups.find(g=>g.id===group).code}</span><div>${reports.filter(r=>r.group===group).map(r=>`<button type="button" data-route="${r.id}" ${r.id===view?'aria-current="page"':''}>${label(r.name)}</button>`).join('')}</div>`;

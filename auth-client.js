@@ -64,7 +64,7 @@
 
             const adminLink =
                 document.getElementById(
-                    'admin-link'
+                    'portal-admin-link'
                 );
 
             if(adminLink){
@@ -79,7 +79,7 @@
 
         const userName =
         document.getElementById(
-            'user-name'
+            'portal-user-name'
         );
 
         if(userName){
@@ -92,12 +92,12 @@
 
         const menuBtn =
         document.getElementById(
-            'user-menu-btn'
+            'portal-user-btn'
         );
 
         const dropdown =
         document.getElementById(
-            'user-dropdown'
+            'portal-user-menu'
         );
 
         if(menuBtn && dropdown){
@@ -115,9 +115,28 @@
 
         }
 
+        document.addEventListener(
+            'click',
+            event=>{
+
+              if(
+                !event.target.closest(
+                  '.portal-user'
+                )
+              ){
+
+                dropdown?.classList.remove(
+                    'show'
+                );
+
+              }
+
+            }
+        );
+
         const logoutBtn =
         document.getElementById(
-            'logout-btn'
+            'portal-logout'
         );
 
         if(logoutBtn){
