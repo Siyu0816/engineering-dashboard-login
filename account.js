@@ -131,41 +131,67 @@ async function loadMembers(){
       // `;
 
       tr.innerHTML = `
-      <td>${user.full_name||''}</td>
-      <td>${user.department||''}</td>
-      <td>${user.role||''}</td>
 
-      <td>
-      <span class="status-${user.status}">
-      ${user.status}
-      </span>
-      </td>
+      <td>${user.full_name || ''}</td>
+
+      <td>${user.department || ''}</td>
+
+      <td>${user.role}</td>
 
       <td>
 
+      const self =
+      user.id === profile.id;
+
+      ${
+      self
+      ?
+      'Current User'
+      :
+      user.role === 'admin'
+      ?
+      `
       <button
-      onclick="approveUser('${user.id}')">
-
-      Approve
-
+      onclick="makeMember('${user.id}')">
+      Member
       </button>
-
-      <button
-      onclick="disableUser('${user.id}')">
-
-      Disable
-
-      </button>
-
+      `
+      :
+      `
       <button
       onclick="makeAdmin('${user.id}')">
-
       Admin
-
       </button>
+      `
+      }
+
+      </td>
+
+      <td>${user.status}</td>
+
+      <td>
+
+      ${
+      user.status === 'approved'
+      ?
+      `
+      <button
+      onclick="disableUser('${user.id}')">
+      Disable
+      </button>
+      `
+      :
+      `
+      <button
+      onclick="approveUser('${user.id}')">
+      Approve
+      </button>
+      `
+      }
 
       </td>
       `;
+
 
       tbody.appendChild(tr);
 
