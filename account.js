@@ -224,6 +224,8 @@ async function loadMembers(){
 
     tbody.innerHTML='';
 
+    console.log('users=', users);
+
     users.forEach(user=>{
 
       const tr =
