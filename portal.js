@@ -77,7 +77,7 @@
 
     <a
     id="portal-admin-link"
-    href="./account.html#admin"
+    href="./admin.html"
     style="display:none">
 
     User Management
