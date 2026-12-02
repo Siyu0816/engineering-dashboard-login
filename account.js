@@ -69,49 +69,29 @@ if(
 
 function renderRoleButtons(user){
 
-    if(user.id === profile.id){
-
-        return 'Current User';
-    }
-
-    if(profile.role !== 'superadmin'){
-
-        return '-';
-    }
-
     if(user.role === 'member'){
 
         return `
         <button
         onclick="makeAdmin('${user.id}')">
 
-        Promote Admin
+        Admin
 
         </button>
         `;
     }
 
-    if(user.role === 'admin'){
+    return `
+    <button
+    onclick="makeMember('${user.id}')">
 
-        return `
-        <button
-        onclick="makeMember('${user.id}')">
+    Member
 
-        Demote Member
-
-        </button>
-        `;
-    }
-
-    return '';
+    </button>
+    `;
 }
 
 function renderStatusButtons(user){
-
-    if(user.id === profile.id){
-
-        return 'Current User';
-    }
 
     if(user.status === 'pending'){
 
@@ -156,7 +136,7 @@ function renderStatusButtons(user){
         `;
     }
 
-    return '';
+    return '-';
 }
 
 async function loadMembers(){
