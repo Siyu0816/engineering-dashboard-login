@@ -67,6 +67,98 @@ if(
 
 }
 
+function renderRoleButtons(user){
+
+    if(user.id === profile.id){
+
+        return 'Current User';
+    }
+
+    if(profile.role !== 'superadmin'){
+
+        return '-';
+    }
+
+    if(user.role === 'member'){
+
+        return `
+        <button
+        onclick="makeAdmin('${user.id}')">
+
+        Promote Admin
+
+        </button>
+        `;
+    }
+
+    if(user.role === 'admin'){
+
+        return `
+        <button
+        onclick="makeMember('${user.id}')">
+
+        Demote Member
+
+        </button>
+        `;
+    }
+
+    return '';
+}
+
+function renderStatusButtons(user){
+
+    if(user.id === profile.id){
+
+        return 'Current User';
+    }
+
+    if(user.status === 'pending'){
+
+        return `
+        <button
+        onclick="approveUser('${user.id}')">
+
+        Approve
+
+        </button>
+
+        <button
+        onclick="disableUser('${user.id}')">
+
+        Reject
+
+        </button>
+        `;
+    }
+
+    if(user.status === 'approved'){
+
+        return `
+        <button
+        onclick="disableUser('${user.id}')">
+
+        Disable
+
+        </button>
+        `;
+    }
+
+    if(user.status === 'disabled'){
+
+        return `
+        <button
+        onclick="approveUser('${user.id}')">
+
+        Enable
+
+        </button>
+        `;
+    }
+
+    return '';
+}
+
 async function loadMembers(){
 
     const {
@@ -140,30 +232,7 @@ async function loadMembers(){
 
       <td>
 
-      const self =
-      user.id === profile.id;
-
-      ${
-      self
-      ?
-      'Current User'
-      :
-      user.role === 'admin'
-      ?
-      `
-      <button
-      onclick="makeMember('${user.id}')">
-      Member
-      </button>
-      `
-      :
-      `
-      <button
-      onclick="makeAdmin('${user.id}')">
-      Admin
-      </button>
-      `
-      }
+      ${renderRoleButtons(user)}
 
       </td>
 
@@ -171,25 +240,10 @@ async function loadMembers(){
 
       <td>
 
-      ${
-      user.status === 'approved'
-      ?
-      `
-      <button
-      onclick="disableUser('${user.id}')">
-      Disable
-      </button>
-      `
-      :
-      `
-      <button
-      onclick="approveUser('${user.id}')">
-      Approve
-      </button>
-      `
-      }
+      ${renderStatusButtons(user)}
 
       </td>
+
       `;
 
 
