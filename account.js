@@ -113,17 +113,54 @@ async function loadMembers(){
       const tr =
         document.createElement('tr');
 
+      // tr.innerHTML = `
+      // <td>${user.full_name||''}</td>
+      // <td>${user.department||''}</td>
+      // <td>${user.role||''}</td>
+      // <td>${user.status||''}</td>
+      // <td>
+
+      // <button
+      // onclick="approveUser('${user.id}')">
+
+      // Approve
+
+      // </button>
+
+      // </td>
+      // `;
+
       tr.innerHTML = `
       <td>${user.full_name||''}</td>
       <td>${user.department||''}</td>
       <td>${user.role||''}</td>
-      <td>${user.status||''}</td>
+
+      <td>
+      <span class="status-${user.status}">
+      ${user.status}
+      </span>
+      </td>
+
       <td>
 
       <button
       onclick="approveUser('${user.id}')">
 
       Approve
+
+      </button>
+
+      <button
+      onclick="disableUser('${user.id}')">
+
+      Disable
+
+      </button>
+
+      <button
+      onclick="makeAdmin('${user.id}')">
+
+      Admin
 
       </button>
 
@@ -143,6 +180,48 @@ async(id)=>{
       .from('users')
       .update({
          status:'approved'
+      })
+      .eq('id',id);
+
+    loadMembers();
+
+};
+
+window.disableUser =
+async(id)=>{
+
+    await window.sb
+      .from('users')
+      .update({
+          status:'disabled'
+      })
+      .eq('id',id);
+
+    loadMembers();
+
+};
+
+window.makeAdmin =
+async(id)=>{
+
+    await window.sb
+      .from('users')
+      .update({
+          role:'admin'
+      })
+      .eq('id',id);
+
+    loadMembers();
+
+};
+
+window.makeMember =
+async(id)=>{
+
+    await window.sb
+      .from('users')
+      .update({
+          role:'member'
       })
       .eq('id',id);
 
