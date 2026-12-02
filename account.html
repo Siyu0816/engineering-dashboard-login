@@ -1,4 +1,19 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>个人账户 · 工程部运营中心</title><link rel="icon" href="/img/GIV%20LM%20AlluringPurple.png"><link rel="stylesheet" href="./auth.css"><link rel="stylesheet" href="./account.css"><script defer src="./auth-client.js"></script><script defer src="./account.js"></script></head><body class="account-page">
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="color-scheme" content="light">
+        <title>个人账户 · 工程部运营中心</title>
+        <link rel="icon" href="/img/GIV%20LM%20AlluringPurple.png">
+        <link rel="stylesheet" href="./auth.css">
+        <link rel="stylesheet" href="./account.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="./supabase.js"></script>
+        <script defer src="./auth-client.js"></script>
+        <script defer src="./account.js"></script>
+    </head>
+    <body class="account-page">
 <header class="account-header"><a class="auth-brand" href="/"><img src="./img/Logomark%20black%20CMYK.png" alt=""><span>Givaudan<small>ENGINEERING INTELLIGENCE</small></span></a><div class="account-header-actions"><a href="./index.html">返回工作空间</a><div id="account-menu"></div></div></header>
 <main class="account-main"><div class="account-intro"><span class="auth-kicker">YOUR WORKSPACE ACCOUNT</span><h1 id="account-heading">个人账户</h1><p id="account-intro">管理你的账户信息与登录密码。</p></div><div id="account-message" class="auth-message account-message" role="status" aria-live="polite" hidden></div>
 <div class="account-grid"><section class="account-card"><h2>账户信息</h2><p>企业成员身份与当前访问状态。</p><dl class="account-profile"><div><dt>姓名</dt><dd id="profile-name">加载中…</dd></div><div><dt>工作邮箱</dt><dd id="profile-email">—</dd></div><div><dt>部门</dt><dd id="profile-department">—</dd></div><div><dt>账户角色</dt><dd id="profile-role">—</dd></div><div><dt>访问状态</dt><dd id="profile-status">—</dd></div><div><dt>加入时间</dt><dd id="profile-created">—</dd></div></dl></section>
