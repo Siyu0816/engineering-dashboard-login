@@ -291,15 +291,63 @@ async function loadMembers(){
 
 }
 
+// window.approveUser =
+// async(id)=>{
+
+//     await window.sb
+//       .from('users')
+//       .update({
+//          status:'approved'
+//       })
+//       .eq('id',id);
 window.approveUser =
 async(id)=>{
 
+    const {
+      data: targetUser,
+      error
+    } = await window.sb
+        .from('users')
+        .select('*')
+        .eq('id',id)
+        .single();
+
+    if(error){
+
+        console.error(error);
+
+        return;
+    }
     await window.sb
-      .from('users')
-      .update({
-         status:'approved'
-      })
-      .eq('id',id);
+        .from('users')
+        .update({
+            status:'approved'
+        })
+        .eq('id',id);
+    await fetch(
+      'https://ipygvyelqcbmvdxwerkh.supabase.co/functions/v1/resend-email',
+      {
+        method:'POST',
+
+        headers:{
+          'Content-Type':
+          'application/json'
+        },
+
+        body:JSON.stringify({
+
+          email:
+            targetUser.email,
+
+          name:
+            targetUser.full_name ||
+
+            targetUser.email
+
+        })
+
+      }
+    );
 
     loadMembers();
 
