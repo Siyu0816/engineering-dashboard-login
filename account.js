@@ -63,6 +63,92 @@ if(
        'admin-section'
    ).hidden = false;
 
+   await loadMembers();
+
 }
+
+async function loadMembers(){
+
+    const {
+      data: users,
+      error
+    } = await window.sb
+      .from('users')
+      .select('*')
+      .order(
+        'created_at',
+        {
+          ascending:false
+        }
+      );
+
+    if(error){
+
+        console.error(error);
+
+        return;
+    }
+
+    const summary =
+      document.getElementById(
+        'member-summary'
+      );
+
+    summary.textContent =
+      `${users.length} 位成员 · ${
+          users.filter(
+            x=>x.status==='pending'
+          ).length
+      } 位待审核`;
+
+    const tbody =
+      document.getElementById(
+         'member-list'
+      );
+
+    tbody.innerHTML='';
+
+    users.forEach(user=>{
+
+      const tr =
+        document.createElement('tr');
+
+      tr.innerHTML = `
+      <td>${user.full_name||''}</td>
+      <td>${user.department||''}</td>
+      <td>${user.role||''}</td>
+      <td>${user.status||''}</td>
+      <td>
+
+      <button
+      onclick="approveUser('${user.id}')">
+
+      Approve
+
+      </button>
+
+      </td>
+      `;
+
+      tbody.appendChild(tr);
+
+    });
+
+}
+
+window.approveUser =
+async(id)=>{
+
+    await window.sb
+      .from('users')
+      .update({
+         status:'approved'
+      })
+      .eq('id',id);
+
+    loadMembers();
+
+};
+
 
 })();
