@@ -69,74 +69,118 @@ if(
 
 function renderRoleButtons(user){
 
-    if(user.role === 'member'){
+    // 不允许修改自己
 
-        return `
-        <button
-        onclick="makeAdmin('${user.id}')">
+    if(user.id === profile.id){
 
-        Admin
-
-        </button>
-        `;
+        return 'Current User';
     }
 
-    return `
-    <button
-    onclick="makeMember('${user.id}')">
+    // superadmin
 
-    Member
+    if(profile.role === 'superadmin'){
 
-    </button>
-    `;
+        if(user.role === 'member'){
+
+            return `
+            <button
+            class="member-action role-admin"
+            onclick="makeAdmin('${user.id}')">
+
+            Promote Admin
+
+            </button>
+            `;
+        }
+
+        if(user.role === 'admin'){
+
+            return `
+            <button
+            class="member-action role-member"
+            onclick="makeMember('${user.id}')">
+
+            Demote Member
+
+            </button>
+            `;
+        }
+
+        if(user.role === 'superadmin'){
+
+            return '-';
+        }
+
+    }
+
+    // admin
+
+    if(profile.role === 'admin'){
+
+        if(user.role === 'member'){
+
+            return `
+            <button
+            class="member-action role-admin"
+            onclick="makeAdmin('${user.id}')">
+
+            Promote Admin
+
+            </button>
+            `;
+        }
+
+        return '-';
+    }
+
+    return '-';
+
 }
 
 function renderStatusButtons(user){
 
-    if(user.status === 'pending'){
+    if(user.id === profile.id){
 
-        return `
-        <button
-        onclick="approveUser('${user.id}')">
-
-        Approve
-
-        </button>
-
-        <button
-        onclick="disableUser('${user.id}')">
-
-        Reject
-
-        </button>
-        `;
+        return 'Current User';
     }
 
-    if(user.status === 'approved'){
+    // admin不能管理其它admin
 
-        return `
-        <button
-        onclick="disableUser('${user.id}')">
+    if(
+        profile.role === 'admin' &&
+        user.role !== 'member'
+    ){
 
-        Disable
-
-        </button>
-        `;
+        return '-';
     }
 
-    if(user.status === 'disabled'){
+    return `
 
-        return `
-        <button
-        onclick="approveUser('${user.id}')">
+    <button
+    class="member-action approve-btn"
+    onclick="approveUser('${user.id}')">
 
-        Enable
+    Approve
 
-        </button>
-        `;
-    }
+    </button>
 
-    return '-';
+    <button
+    class="member-action reject-btn"
+    onclick="rejectUser('${user.id}')">
+
+    Reject
+
+    </button>
+
+    <button
+    class="member-action disable-btn"
+    onclick="disableUser('${user.id}')">
+
+    Disable
+
+    </button>
+
+    `;
 }
 
 async function loadMembers(){
@@ -216,7 +260,17 @@ async function loadMembers(){
 
       </td>
 
-      <td>${user.status}</td>
+      <td>
+
+        <span
+        class="status-badge
+        status-${user.status}">
+
+        ${user.status}
+
+        </span>
+
+        </td>
 
       <td>
 
@@ -254,6 +308,20 @@ async(id)=>{
       .from('users')
       .update({
           status:'disabled'
+      })
+      .eq('id',id);
+
+    loadMembers();
+
+};
+
+window.rejectUser =
+async(id)=>{
+
+    await window.sb
+      .from('users')
+      .update({
+          status:'rejected'
       })
       .eq('id',id);
 
