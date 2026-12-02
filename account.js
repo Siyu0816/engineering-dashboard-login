@@ -56,7 +56,9 @@ document.getElementById(
     ).toLocaleDateString();
 
 if(
-  profile.role === 'admin'
+    profile.role === 'admin'
+    ||
+    profile.role === 'superadmin'
 ){
 
    document.getElementById(
@@ -224,7 +226,7 @@ async function loadMembers(){
 
     tbody.innerHTML='';
 
-    console.log('users=', users);
+    // console.log('users=', users);
 
     users.forEach(user=>{
 
