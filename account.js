@@ -324,30 +324,36 @@ async(id)=>{
             status:'approved'
         })
         .eq('id',id);
-    await fetch(
-      'https://ipygvyelqcbmvdxwerkh.supabase.co/functions/v1/resend-email',
-      {
-        method:'POST',
+    const {
+        data:{session}
+        } = await window.sb.auth.getSession();
 
-        headers:{
-          'Content-Type':
-          'application/json'
-        },
+        await fetch(
+        'https://ipygvyelqcbmvdxwerkh.supabase.co/functions/v1/resend-email',
+        {
+            method:'POST',
 
-        body:JSON.stringify({
+            headers:{
 
-          email:
-            targetUser.email,
+                'Content-Type':
+                'application/json',
 
-          name:
-            targetUser.full_name ||
+                'Authorization':
+                `Bearer ${session.access_token}`
 
-            targetUser.email
+            },
 
-        })
+            body:JSON.stringify({
 
-      }
-    );
+                email:
+                    targetUser.email,
+
+                name:
+                    targetUser.full_name
+
+            })
+
+        });
 
     loadMembers();
 
