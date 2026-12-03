@@ -355,7 +355,7 @@ async(id)=>{
 
         });
 
-    loadMembers();
+    await loadMembers();
 
 };
 
